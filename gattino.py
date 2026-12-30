@@ -18,7 +18,7 @@ def main(args: list[str]) -> str:
     model_name = config_data.get('model', 'codellama')
     ollama_path = config_data.get('ollama_path', '/usr/local/bin/ollama')
     model_output = system_utils.run_command(
-        f'{ollama_path} run {model_name} --nowordwrap',
+        f'{ollama_path} run {model_name} --nowordwrap --think=false',
         input=prompt)
     command = parser.extract_first_code_block(model_output)
     return command
